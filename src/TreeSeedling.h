@@ -27,7 +27,6 @@ public:
     int recommendedSeasonCode() const override;
     void saveRecord(std::ostream& os) const override;
 
-    // Коваріантний тип повернення
     TreeSeedling* clone() const override;
 
 private:

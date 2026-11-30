@@ -57,10 +57,10 @@ RM = /usr/local/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/artur/projects_С/lab6/RoslynRoseGarden
+CMAKE_SOURCE_DIR = /Users/artur/projects_С/lab7/RoslynRoseGarden
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/artur/projects_С/lab6/RoslynRoseGarden/build
+CMAKE_BINARY_DIR = /Users/artur/projects_С/lab7/RoslynRoseGarden/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -142,9 +142,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/artur/projects_С/lab6/RoslynRoseGarden/build/CMakeFiles /Users/artur/projects_С/lab6/RoslynRoseGarden/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles /Users/artur/projects_С/lab7/RoslynRoseGarden/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/artur/projects_С/lab6/RoslynRoseGarden/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
@@ -276,33 +276,6 @@ src/DiamondExperiment.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/DiamondExperiment.cpp.s
 .PHONY : src/DiamondExperiment.cpp.s
 
-src/FruitSeedling.o: src/FruitSeedling.cpp.o
-.PHONY : src/FruitSeedling.o
-
-# target to build an object file
-src/FruitSeedling.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/FruitSeedling.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/FruitSeedling.cpp.o
-.PHONY : src/FruitSeedling.cpp.o
-
-src/FruitSeedling.i: src/FruitSeedling.cpp.i
-.PHONY : src/FruitSeedling.i
-
-# target to preprocess a source file
-src/FruitSeedling.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/FruitSeedling.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/FruitSeedling.cpp.i
-.PHONY : src/FruitSeedling.cpp.i
-
-src/FruitSeedling.s: src/FruitSeedling.cpp.s
-.PHONY : src/FruitSeedling.s
-
-# target to generate assembly for a file
-src/FruitSeedling.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/FruitSeedling.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/FruitSeedling.cpp.s
-.PHONY : src/FruitSeedling.cpp.s
-
 src/Money.o: src/Money.cpp.o
 .PHONY : src/Money.o
 
@@ -384,33 +357,6 @@ src/NurseryOrder.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/NurseryOrder.cpp.s
 .PHONY : src/NurseryOrder.cpp.s
 
-src/OrnamentalShrub.o: src/OrnamentalShrub.cpp.o
-.PHONY : src/OrnamentalShrub.o
-
-# target to build an object file
-src/OrnamentalShrub.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/OrnamentalShrub.cpp.o
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/OrnamentalShrub.cpp.o
-.PHONY : src/OrnamentalShrub.cpp.o
-
-src/OrnamentalShrub.i: src/OrnamentalShrub.cpp.i
-.PHONY : src/OrnamentalShrub.i
-
-# target to preprocess a source file
-src/OrnamentalShrub.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/OrnamentalShrub.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/OrnamentalShrub.cpp.i
-.PHONY : src/OrnamentalShrub.cpp.i
-
-src/OrnamentalShrub.s: src/OrnamentalShrub.cpp.s
-.PHONY : src/OrnamentalShrub.s
-
-# target to generate assembly for a file
-src/OrnamentalShrub.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/OrnamentalShrub.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/OrnamentalShrub.cpp.s
-.PHONY : src/OrnamentalShrub.cpp.s
-
 src/PlantingMaterial.o: src/PlantingMaterial.cpp.o
 .PHONY : src/PlantingMaterial.o
 
@@ -437,6 +383,60 @@ src/PlantingMaterial.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.s
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/PlantingMaterial.cpp.s
 .PHONY : src/PlantingMaterial.cpp.s
+
+src/PottedPlant.o: src/PottedPlant.cpp.o
+.PHONY : src/PottedPlant.o
+
+# target to build an object file
+src/PottedPlant.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/PottedPlant.cpp.o
+.PHONY : src/PottedPlant.cpp.o
+
+src/PottedPlant.i: src/PottedPlant.cpp.i
+.PHONY : src/PottedPlant.i
+
+# target to preprocess a source file
+src/PottedPlant.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/PottedPlant.cpp.i
+.PHONY : src/PottedPlant.cpp.i
+
+src/PottedPlant.s: src/PottedPlant.cpp.s
+.PHONY : src/PottedPlant.s
+
+# target to generate assembly for a file
+src/PottedPlant.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/PottedPlant.cpp.s
+.PHONY : src/PottedPlant.cpp.s
+
+src/TreeSeedling.o: src/TreeSeedling.cpp.o
+.PHONY : src/TreeSeedling.o
+
+# target to build an object file
+src/TreeSeedling.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/TreeSeedling.cpp.o
+.PHONY : src/TreeSeedling.cpp.o
+
+src/TreeSeedling.i: src/TreeSeedling.cpp.i
+.PHONY : src/TreeSeedling.i
+
+# target to preprocess a source file
+src/TreeSeedling.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.i
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/TreeSeedling.cpp.i
+.PHONY : src/TreeSeedling.cpp.i
+
+src/TreeSeedling.s: src/TreeSeedling.cpp.s
+.PHONY : src/TreeSeedling.s
+
+# target to generate assembly for a file
+src/TreeSeedling.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/nursery_demo.dir/build.make CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.s
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/test_nursery.dir/build.make CMakeFiles/test_nursery.dir/src/TreeSeedling.cpp.s
+.PHONY : src/TreeSeedling.cpp.s
 
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
@@ -508,9 +508,6 @@ help:
 	@echo "... src/DiamondExperiment.o"
 	@echo "... src/DiamondExperiment.i"
 	@echo "... src/DiamondExperiment.s"
-	@echo "... src/FruitSeedling.o"
-	@echo "... src/FruitSeedling.i"
-	@echo "... src/FruitSeedling.s"
 	@echo "... src/Money.o"
 	@echo "... src/Money.i"
 	@echo "... src/Money.s"
@@ -520,12 +517,15 @@ help:
 	@echo "... src/NurseryOrder.o"
 	@echo "... src/NurseryOrder.i"
 	@echo "... src/NurseryOrder.s"
-	@echo "... src/OrnamentalShrub.o"
-	@echo "... src/OrnamentalShrub.i"
-	@echo "... src/OrnamentalShrub.s"
 	@echo "... src/PlantingMaterial.o"
 	@echo "... src/PlantingMaterial.i"
 	@echo "... src/PlantingMaterial.s"
+	@echo "... src/PottedPlant.o"
+	@echo "... src/PottedPlant.i"
+	@echo "... src/PottedPlant.s"
+	@echo "... src/TreeSeedling.o"
+	@echo "... src/TreeSeedling.i"
+	@echo "... src/TreeSeedling.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

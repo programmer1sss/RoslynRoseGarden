@@ -1,47 +1,20 @@
-Start testing: Nov 23 15:15 EET
+Start testing: Nov 30 11:36 EET
 ----------------------------------------------------------
-1/8 Testing: PlantingMaterialTest.ThrowsOnInvalidArguments
-1/8 Test: PlantingMaterialTest.ThrowsOnInvalidArguments
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=PlantingMaterialTest.ThrowsOnInvalidArguments" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"PlantingMaterialTest.ThrowsOnInvalidArguments" start time: Nov 23 15:15 EET
+1/8 Testing: PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor
+1/8 Test: PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor" start time: Nov 30 11:36 EET
 Output:
 ----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = PlantingMaterialTest.ThrowsOnInvalidArguments
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from PlantingMaterialTest
-[ RUN      ] PlantingMaterialTest.ThrowsOnInvalidArguments
-[       OK ] PlantingMaterialTest.ThrowsOnInvalidArguments (0 ms)
-[----------] 1 test from PlantingMaterialTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.12 sec
-----------------------------------------------------------
-Test Passed.
-"PlantingMaterialTest.ThrowsOnInvalidArguments" end time: Nov 23 15:15 EET
-"PlantingMaterialTest.ThrowsOnInvalidArguments" time elapsed: 00:00:00
-----------------------------------------------------------
-
-2/8 Testing: FruitSeedlingTest.CalculatesFinalPriceAndYield
-2/8 Test: FruitSeedlingTest.CalculatesFinalPriceAndYield
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=FruitSeedlingTest.CalculatesFinalPriceAndYield" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"FruitSeedlingTest.CalculatesFinalPriceAndYield" start time: Nov 23 15:15 EET
-Output:
-----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = FruitSeedlingTest.CalculatesFinalPriceAndYield
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from FruitSeedlingTest
-[ RUN      ] FruitSeedlingTest.CalculatesFinalPriceAndYield
-[       OK ] FruitSeedlingTest.CalculatesFinalPriceAndYield (0 ms)
-[----------] 1 test from FruitSeedlingTest (0 ms total)
+[----------] 1 test from PlantingMaterialInterfaceTest
+[ RUN      ] PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor
+[       OK ] PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor (0 ms)
+[----------] 1 test from PlantingMaterialInterfaceTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (0 ms total)
@@ -50,25 +23,25 @@ Note: Google Test filter = FruitSeedlingTest.CalculatesFinalPriceAndYield
 Test time =   0.09 sec
 ----------------------------------------------------------
 Test Passed.
-"FruitSeedlingTest.CalculatesFinalPriceAndYield" end time: Nov 23 15:15 EET
-"FruitSeedlingTest.CalculatesFinalPriceAndYield" time elapsed: 00:00:00
+"PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor" end time: Nov 30 11:36 EET
+"PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-3/8 Testing: OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason
-3/8 Test: OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason" start time: Nov 23 15:15 EET
+2/8 Testing: TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly
+2/8 Test: TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly" start time: Nov 30 11:36 EET
 Output:
 ----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from OrnamentalShrubTest
-[ RUN      ] OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason
-[       OK ] OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason (0 ms)
-[----------] 1 test from OrnamentalShrubTest (0 ms total)
+[----------] 1 test from TreeSeedlingTest
+[ RUN      ] TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly
+[       OK ] TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly (0 ms)
+[----------] 1 test from TreeSeedlingTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (0 ms total)
@@ -77,24 +50,78 @@ Note: Google Test filter = OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSe
 Test time =   0.09 sec
 ----------------------------------------------------------
 Test Passed.
-"OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason" end time: Nov 23 15:15 EET
-"OrnamentalShrubTest.CalculatesFinalPriceAndBloomingSeason" time elapsed: 00:00:00
+"TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly" end time: Nov 30 11:36 EET
+"TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-4/8 Testing: NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal
-4/8 Test: NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal" start time: Nov 23 15:15 EET
+3/8 Testing: PottedPlantTest.CalculatesPriceAndSeasonCorrectly
+3/8 Test: PottedPlantTest.CalculatesPriceAndSeasonCorrectly
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=PottedPlantTest.CalculatesPriceAndSeasonCorrectly" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"PottedPlantTest.CalculatesPriceAndSeasonCorrectly" start time: Nov 30 11:36 EET
 Output:
 ----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PottedPlantTest.CalculatesPriceAndSeasonCorrectly
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PottedPlantTest
+[ RUN      ] PottedPlantTest.CalculatesPriceAndSeasonCorrectly
+[       OK ] PottedPlantTest.CalculatesPriceAndSeasonCorrectly (0 ms)
+[----------] 1 test from PottedPlantTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.09 sec
+----------------------------------------------------------
+Test Passed.
+"PottedPlantTest.CalculatesPriceAndSeasonCorrectly" end time: Nov 30 11:36 EET
+"PottedPlantTest.CalculatesPriceAndSeasonCorrectly" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/8 Testing: PolymorphismTest.CovariantCloneReturnsExactDerivedType
+4/8 Test: PolymorphismTest.CovariantCloneReturnsExactDerivedType
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=PolymorphismTest.CovariantCloneReturnsExactDerivedType" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"PolymorphismTest.CovariantCloneReturnsExactDerivedType" start time: Nov 30 11:36 EET
+Output:
+----------------------------------------------------------
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PolymorphismTest.CovariantCloneReturnsExactDerivedType
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PolymorphismTest
+[ RUN      ] PolymorphismTest.CovariantCloneReturnsExactDerivedType
+[       OK ] PolymorphismTest.CovariantCloneReturnsExactDerivedType (0 ms)
+[----------] 1 test from PolymorphismTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"PolymorphismTest.CovariantCloneReturnsExactDerivedType" end time: Nov 30 11:36 EET
+"PolymorphismTest.CovariantCloneReturnsExactDerivedType" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/8 Testing: NurseryCollectionTest.PolymorphicPrintAndTotalValue
+5/8 Test: NurseryCollectionTest.PolymorphicPrintAndTotalValue
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurseryCollectionTest.PolymorphicPrintAndTotalValue" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"NurseryCollectionTest.PolymorphicPrintAndTotalValue" start time: Nov 30 11:36 EET
+Output:
+----------------------------------------------------------
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = NurseryCollectionTest.PolymorphicPrintAndTotalValue
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
 [----------] 1 test from NurseryCollectionTest
-[ RUN      ] NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal
-[       OK ] NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal (0 ms)
+[ RUN      ] NurseryCollectionTest.PolymorphicPrintAndTotalValue
+[       OK ] NurseryCollectionTest.PolymorphicPrintAndTotalValue (0 ms)
 [----------] 1 test from NurseryCollectionTest (0 ms total)
 
 [----------] Global test environment tear-down
@@ -104,106 +131,25 @@ Note: Google Test filter = NurseryCollectionTest.StoresPolymorphicObjectsAndCalc
 Test time =   0.09 sec
 ----------------------------------------------------------
 Test Passed.
-"NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal" end time: Nov 23 15:15 EET
-"NurseryCollectionTest.StoresPolymorphicObjectsAndCalculatesTotal" time elapsed: 00:00:00
+"NurseryCollectionTest.PolymorphicPrintAndTotalValue" end time: Nov 30 11:36 EET
+"NurseryCollectionTest.PolymorphicPrintAndTotalValue" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-5/8 Testing: NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly
-5/8 Test: NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly" start time: Nov 23 15:15 EET
+6/8 Testing: NurseryCollectionTest.PolymorphicFilterByPredicate
+6/8 Test: NurseryCollectionTest.PolymorphicFilterByPredicate
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurseryCollectionTest.PolymorphicFilterByPredicate" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"NurseryCollectionTest.PolymorphicFilterByPredicate" start time: Nov 30 11:36 EET
 Output:
 ----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = NurseryCollectionTest.PolymorphicFilterByPredicate
 [==========] Running 1 test from 1 test suite.
 [----------] Global test environment set-up.
-[----------] 1 test from NurserySerializationTest
-[ RUN      ] NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly
-[       OK ] NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly (0 ms)
-[----------] 1 test from NurserySerializationTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.10 sec
-----------------------------------------------------------
-Test Passed.
-"NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly" end time: Nov 23 15:15 EET
-"NurserySerializationTest.SavesAndRestoresDerivedTypesLosslessly" time elapsed: 00:00:00
-----------------------------------------------------------
-
-6/8 Testing: NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems
-6/8 Test: NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems" start time: Nov 23 15:15 EET
-Output:
-----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from NurseryOrderCompositionTest
-[ RUN      ] NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems
-[       OK ] NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems (0 ms)
-[----------] 1 test from NurseryOrderCompositionTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.10 sec
-----------------------------------------------------------
-Test Passed.
-"NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems" end time: Nov 23 15:15 EET
-"NurseryOrderCompositionTest.AppliesDiscountToComposedNurseryItems" time elapsed: 00:00:00
-----------------------------------------------------------
-
-7/8 Testing: PolymorphismTest.InvokesDerivedDestructorViaBasePointer
-7/8 Test: PolymorphismTest.InvokesDerivedDestructorViaBasePointer
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=PolymorphismTest.InvokesDerivedDestructorViaBasePointer" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"PolymorphismTest.InvokesDerivedDestructorViaBasePointer" start time: Nov 23 15:15 EET
-Output:
-----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = PolymorphismTest.InvokesDerivedDestructorViaBasePointer
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from PolymorphismTest
-[ RUN      ] PolymorphismTest.InvokesDerivedDestructorViaBasePointer
-[       OK ] PolymorphismTest.InvokesDerivedDestructorViaBasePointer (0 ms)
-[----------] 1 test from PolymorphismTest (0 ms total)
-
-[----------] Global test environment tear-down
-[==========] 1 test from 1 test suite ran. (0 ms total)
-[  PASSED  ] 1 test.
-<end of output>
-Test time =   0.10 sec
-----------------------------------------------------------
-Test Passed.
-"PolymorphismTest.InvokesDerivedDestructorViaBasePointer" end time: Nov 23 15:15 EET
-"PolymorphismTest.InvokesDerivedDestructorViaBasePointer" time elapsed: 00:00:00
-----------------------------------------------------------
-
-8/8 Testing: DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject
-8/8 Test: DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject
-Command: "/Users/artur/projects_С/lab6/RoslynRoseGarden/build/test_nursery" "--gtest_filter=DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject" "--gtest_also_run_disabled_tests"
-Directory: /Users/artur/projects_С/lab6/RoslynRoseGarden/build
-"DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject" start time: Nov 23 15:15 EET
-Output:
-----------------------------------------------------------
-Running main() from /Users/artur/projects_С/lab6/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
-Note: Google Test filter = DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject
-[==========] Running 1 test from 1 test suite.
-[----------] Global test environment set-up.
-[----------] 1 test from DiamondInheritanceTest
-[ RUN      ] DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject
-[       OK ] DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject (0 ms)
-[----------] 1 test from DiamondInheritanceTest (0 ms total)
+[----------] 1 test from NurseryCollectionTest
+[ RUN      ] NurseryCollectionTest.PolymorphicFilterByPredicate
+[       OK ] NurseryCollectionTest.PolymorphicFilterByPredicate (0 ms)
+[----------] 1 test from NurseryCollectionTest (0 ms total)
 
 [----------] Global test environment tear-down
 [==========] 1 test from 1 test suite ran. (0 ms total)
@@ -212,8 +158,62 @@ Note: Google Test filter = DiamondInheritanceTest.VirtualInheritanceSharesSingle
 Test time =   0.09 sec
 ----------------------------------------------------------
 Test Passed.
-"DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject" end time: Nov 23 15:15 EET
-"DiamondInheritanceTest.VirtualInheritanceSharesSingleBaseSubobject" time elapsed: 00:00:00
+"NurseryCollectionTest.PolymorphicFilterByPredicate" end time: Nov 30 11:36 EET
+"NurseryCollectionTest.PolymorphicFilterByPredicate" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Nov 23 15:15 EET
+7/8 Testing: NurseryCollectionTest.DeepCopyCreatesIndependentObjects
+7/8 Test: NurseryCollectionTest.DeepCopyCreatesIndependentObjects
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=NurseryCollectionTest.DeepCopyCreatesIndependentObjects" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"NurseryCollectionTest.DeepCopyCreatesIndependentObjects" start time: Nov 30 11:36 EET
+Output:
+----------------------------------------------------------
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = NurseryCollectionTest.DeepCopyCreatesIndependentObjects
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from NurseryCollectionTest
+[ RUN      ] NurseryCollectionTest.DeepCopyCreatesIndependentObjects
+[       OK ] NurseryCollectionTest.DeepCopyCreatesIndependentObjects (0 ms)
+[----------] 1 test from NurseryCollectionTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"NurseryCollectionTest.DeepCopyCreatesIndependentObjects" end time: Nov 30 11:36 EET
+"NurseryCollectionTest.DeepCopyCreatesIndependentObjects" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/8 Testing: SerializationAndOrderTest.RoundTripAndOrderDiscount
+8/8 Test: SerializationAndOrderTest.RoundTripAndOrderDiscount
+Command: "/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery" "--gtest_filter=SerializationAndOrderTest.RoundTripAndOrderDiscount" "--gtest_also_run_disabled_tests"
+Directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+"SerializationAndOrderTest.RoundTripAndOrderDiscount" start time: Nov 30 11:36 EET
+Output:
+----------------------------------------------------------
+Running main() from /Users/artur/projects_С/lab7/RoslynRoseGarden/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SerializationAndOrderTest.RoundTripAndOrderDiscount
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SerializationAndOrderTest
+[ RUN      ] SerializationAndOrderTest.RoundTripAndOrderDiscount
+[       OK ] SerializationAndOrderTest.RoundTripAndOrderDiscount (0 ms)
+[----------] 1 test from SerializationAndOrderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.08 sec
+----------------------------------------------------------
+Test Passed.
+"SerializationAndOrderTest.RoundTripAndOrderDiscount" end time: Nov 30 11:36 EET
+"SerializationAndOrderTest.RoundTripAndOrderDiscount" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Nov 30 11:36 EET

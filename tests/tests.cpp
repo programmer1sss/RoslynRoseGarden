@@ -1,127 +1,114 @@
 #include <gtest/gtest.h>
-#include <sstream>
 #include <memory>
-#include <stdexcept>
-
-#include "FruitSeedling.h"
-#include "OrnamentalShrub.h"
+#include <sstream>
+#include <type_traits>
+#include "TreeSeedling.h"
+#include "PottedPlant.h"
 #include "Nursery.h"
 #include "NurseryOrder.h"
-#include "DiamondExperiment.h"
 
-// Тест 1: Валідація інваріантів конструктора базового та похідних класів
-TEST(PlantingMaterialTest, ThrowsOnInvalidArguments) {
-    EXPECT_THROW(
-        FruitSeedling("", "Яблуня", 2, 150, Money(100, 0), "М9", true),
-        std::invalid_argument
-    );
-    EXPECT_THROW(
-        FruitSeedling("A-1", "Яблуня", -1, 150, Money(100, 0), "М9", true),
-        std::invalid_argument
-    );
-    EXPECT_THROW(
-        FruitSeedling("A-1", "Яблуня", 2, 150, Money(100, 0), "", true),
-        std::invalid_argument
-    );
-    EXPECT_THROW(
-        OrnamentalShrub("S-1", "Бузок", 2, 120, Money(100, 0), "", "фіолетовий"),
-        std::invalid_argument
-    );
+// 1. Перевірка абстрактності базового класу та наявності віртуального деструктора
+TEST(PlantingMaterialInterfaceTest, IsAbstractWithVirtualDestructor) {
+    EXPECT_TRUE(std::is_abstract<PlantingMaterial>::value);
+    EXPECT_TRUE(std::has_virtual_destructor<PlantingMaterial>::value);
 }
 
-// Тест 2: Поліморфне обчислення ціни та власні методи FruitSeedling
-TEST(FruitSeedlingTest, CalculatesFinalPriceAndYield) {
-    FruitSeedling dwarfApple("A-1", "Чемпіон", 3, 150, Money(200, 0), "М9", true);
-    FruitSeedling standardPear("P-1", "Дюшес", 2, 170, Money(200, 0), "Сіянець", false);
+// 2. Перевірка розрахунку ціни та сезону висадки для саджанця дерева (TreeSeedling)
+TEST(TreeSeedlingTest, CalculatesPriceAndSeasonCorrectly) {
+    TreeSeedling bareApple("APPLE-1", "Яблуня Голден", 2, 140, Money(100, 0), "М9", true);
+    EXPECT_EQ(bareApple.unitPrice(), Money(100, 0));
+    EXPECT_EQ(bareApple.recommendedSeasonCode(), static_cast<int>(PlantingSeason::Autumn));
 
-    EXPECT_EQ(dwarfApple.calculateFinalPrice(), Money(230, 0));
-    EXPECT_EQ(standardPear.calculateFinalPrice(), Money(200, 0));
-
-    EXPECT_DOUBLE_EQ(dwarfApple.expectedYieldKg(), 12.0);
-    EXPECT_DOUBLE_EQ(standardPear.expectedYieldKg(), 12.0);
+    TreeSeedling containerPear("PEAR-1", "Груша Конференція", 3, 180, Money(200, 0), "Айва", false);
+    // 200 * 1.25 = 250 + 30 за висоту > 160 см = 280.00 грн
+    EXPECT_EQ(containerPear.unitPrice(), Money(280, 0));
+    EXPECT_EQ(containerPear.recommendedSeasonCode(), static_cast<int>(PlantingSeason::Spring));
 }
 
-// Тест 3: Поліморфне обчислення ціни та власні методи OrnamentalShrub
-TEST(OrnamentalShrubTest, CalculatesFinalPriceAndBloomingSeason) {
-    OrnamentalShrub tallSummer("S-1", "Гортензія", 2, 120, Money(150, 0), "липень–серпень", "білий");
-    OrnamentalShrub shortSpring("S-2", "Форзиція", 1, 75, Money(100, 0), "квітень", "жовтий");
+// 3. Перевірка розрахунку ціни та сезону висадки для горщикової рослини (PottedPlant)
+TEST(PottedPlantTest, CalculatesPriceAndSeasonCorrectly) {
+    PottedPlant rose("ROSE-1", "Троянда чайно-гібридна", 2.0, Money(150, 0), "червень–вересень", true);
+    EXPECT_EQ(rose.unitPrice(), Money(150, 0));
+    EXPECT_EQ(rose.recommendedSeasonCode(), static_cast<int>(PlantingSeason::Spring));
 
-    EXPECT_EQ(tallSummer.calculateFinalPrice(), Money(170, 0));
-    EXPECT_TRUE(tallSummer.isSummerBlooming());
-
-    EXPECT_EQ(shortSpring.calculateFinalPrice(), Money(100, 0));
-    EXPECT_FALSE(shortSpring.isSummerBlooming());
+    PottedPlant hibiscus("HIB-1", "Гібіскус кімнатний", 5.0, Money(120, 0), "травень–жовтень", false);
+    // +3 л понад 2 л * 15 грн = +45 грн -> 165.00 грн
+    EXPECT_EQ(hibiscus.unitPrice(), Money(165, 0));
+    EXPECT_EQ(hibiscus.recommendedSeasonCode(), static_cast<int>(PlantingSeason::Summer));
 }
 
-// Тест 4: Поліморфна колекція Nursery (unique_ptr, фільтрація, загальна сума)
-TEST(NurseryCollectionTest, StoresPolymorphicObjectsAndCalculatesTotal) {
+// 4. Перевірка коваріантного методу clone()
+TEST(PolymorphismTest, CovariantCloneReturnsExactDerivedType) {
+    TreeSeedling tree("OAK-1", "Дуб звичайний", 2, 120, Money(180, 0), "Сіянець", true);
+    std::unique_ptr<TreeSeedling> treeClone(tree.clone());
+    ASSERT_NE(treeClone, nullptr);
+    EXPECT_EQ(treeClone->unitPrice(), tree.unitPrice());
+    EXPECT_EQ(treeClone->getRootstock(), "Сіянець");
+
+    PottedPlant fern("FERN-1", "Нефролепіс", 3.0, Money(90, 0), "декоративно-листяна", false);
+    std::unique_ptr<PottedPlant> fernClone(fern.clone());
+    ASSERT_NE(fernClone, nullptr);
+    EXPECT_EQ(fernClone->unitPrice(), fern.unitPrice());
+    EXPECT_DOUBLE_EQ(fernClone->getPotVolumeLiters(), 3.0);
+}
+
+// 5. Поліморфне виведення та підсумовування числової характеристики
+TEST(NurseryCollectionTest, PolymorphicPrintAndTotalValue) {
     Nursery nursery;
-    nursery.add(std::make_unique<FruitSeedling>("A-1", "Айдаред", 2, 140, Money(100, 0), "М9", true));       // 115.00
-    nursery.add(std::make_unique<OrnamentalShrub>("S-1", "Спірея", 2, 110, Money(80, 0), "червень", "білий")); // 100.00
+    nursery.add(std::make_unique<TreeSeedling>("T1", "Яблуня", 2, 130, Money(120, 0), "М9", true));
+    nursery.add(std::make_unique<PottedPlant>("P1", "Гортензія", 4.0, Money(200, 0), "липень–серпень", true));
 
-    EXPECT_EQ(nursery.size(), 2u);
-    EXPECT_EQ(nursery.countByCategory("FRUIT"), 1u);
-    EXPECT_EQ(nursery.countByCategory("SHRUB"), 1u);
-    EXPECT_EQ(nursery.totalCatalogValue(), Money(215, 0));
+    // 120.00 + (200.00 + 30.00) = 350.00 грн
+    EXPECT_EQ(nursery.totalCatalogValue(), Money(350, 0));
+
+    std::ostringstream oss;
+    nursery.printAll(oss);
+    const std::string output = oss.str();
+    EXPECT_NE(output.find("Яблуня"), std::string::npos);
+    EXPECT_NE(output.find("Гортензія"), std::string::npos);
 }
 
-// Тест 5: Серіалізація та поліморфне відновлення (save / load)
-TEST(NurserySerializationTest, SavesAndRestoresDerivedTypesLosslessly) {
+// 6. Поліморфна фільтрація за предикатом
+TEST(NurseryCollectionTest, PolymorphicFilterByPredicate) {
+    Nursery nursery;
+    nursery.add(std::make_unique<TreeSeedling>("T1", "Яблуня", 2, 130, Money(120, 0), "М9", true));      // Осінь (3)
+    nursery.add(std::make_unique<TreeSeedling>("T2", "Вишня", 2, 140, Money(140, 0), "Магалебка", false)); // Весна (1)
+    nursery.add(std::make_unique<PottedPlant>("P1", "Лаванда", 2.0, Money(85, 0), "червень–липень", true)); // Весна (1)
+
+    Nursery springPlants = nursery.filter([](const PlantingMaterial& p) {
+        return p.recommendedSeasonCode() == static_cast<int>(PlantingSeason::Spring);
+    });
+
+    EXPECT_EQ(springPlants.size(), 2u);
+    EXPECT_EQ(nursery.size(), 3u);
+}
+
+// 7. Глибоке копіювання колекції Nursery через clone()
+TEST(NurseryCollectionTest, DeepCopyCreatesIndependentObjects) {
     Nursery original;
-    original.add(std::make_unique<FruitSeedling>("F-10", "Слива Стенлей", 2, 160, Money(130, 50), "Алича", false));
-    original.add(std::make_unique<OrnamentalShrub>("O-20", "Троянда плетиста", 1, 105, Money(180, 0), "червень–вересень", "червоний"));
+    original.add(std::make_unique<PottedPlant>("P1", "Фікус", 3.0, Money(100, 0), "вічнозелена", false));
 
-    std::stringstream buffer;
-    original.save(buffer);
-
-    Nursery loaded;
-    loaded.load(buffer);
-
-    ASSERT_EQ(loaded.size(), 2u);
-    EXPECT_EQ(loaded.at(0).category(), "FRUIT");
-    EXPECT_EQ(loaded.at(1).category(), "SHRUB");
-    EXPECT_EQ(loaded.totalCatalogValue(), original.totalCatalogValue());
+    Nursery copy = original;
+    ASSERT_EQ(copy.size(), 1u);
+    EXPECT_EQ(copy.totalCatalogValue(), original.totalCatalogValue());
+    EXPECT_NE(&copy.at(0), &original.at(0));
 }
 
-// Тест 6: Композиція в класі NurseryOrder та розрахунок знижки
-TEST(NurseryOrderCompositionTest, AppliesDiscountToComposedNurseryItems) {
-    NurseryOrder order("Іван Петренко", 20); // 20% знижка
-    order.addPlant(std::make_unique<FruitSeedling>("A-1", "Гала", 2, 150, Money(100, 0), "ММ-106", false)); // 100.00
-    order.addPlant(std::make_unique<OrnamentalShrub>("S-1", "Самшит", 3, 60, Money(150, 0), "травень", "зелений")); // 150.00
+// 8. Поліморфна серіалізація та композиція у NurseryOrder
+TEST(SerializationAndOrderTest, RoundTripAndOrderDiscount) {
+    Nursery original;
+    original.add(std::make_unique<TreeSeedling>("T1", "Слива Ренклод", 2, 150, Money(135, 50), "Алича", true));
+    original.add(std::make_unique<PottedPlant>("P1", "Туя Смарагд", 5.0, Money(180, 0), "хвойна", true));
 
-    EXPECT_EQ(order.itemCount(), 2u);
-    EXPECT_EQ(order.calculateSubtotal(), Money(250, 0));
-    EXPECT_EQ(order.calculateTotalWithDiscount(), Money(200, 0));
-}
+    std::stringstream ss;
+    original.save(ss);
 
-// Тест 7: Віртуальний деструктор (звільнення ресурсів похідного класу через базу)
-TEST(PolymorphismTest, InvokesDerivedDestructorViaBasePointer) {
-    struct TrackedPlant : public PlantingMaterial {
-        bool* destroyedFlag;
-        explicit TrackedPlant(bool* flag)
-            : PlantingMaterial("T-1", "Тест", 1, 50, Money(10, 0)), destroyedFlag(flag) {}
-        ~TrackedPlant() override { *destroyedFlag = true; }
-        std::string category() const override { return "TEST"; }
-        void saveRecord(std::ostream&) const override {}
-    };
+    Nursery restored;
+    restored.load(ss);
+    ASSERT_EQ(restored.size(), 2u);
+    EXPECT_EQ(restored.totalCatalogValue(), original.totalCatalogValue());
 
-    bool destroyed = false;
-    {
-        std::unique_ptr<PlantingMaterial> ptr = std::make_unique<TrackedPlant>(&destroyed);
-        EXPECT_FALSE(destroyed);
-    }
-    EXPECT_TRUE(destroyed);
-}
-
-// Тест 8: Експеримент із ромбоподібним успадкуванням
-TEST(DiamondInheritanceTest, VirtualInheritanceSharesSingleBaseSubobject) {
-    NonVirtualHybrid nv("ID-1", "ID-2", "М9", "білий");
-    EXPECT_EQ(nv.NonVirtualFruit::getRegistryId(), "ID-1");
-    EXPECT_EQ(nv.NonVirtualOrnamental::getRegistryId(), "ID-2");
-
-    VirtualHybrid v("SHARED-ID", "М9", "білий");
-    EXPECT_EQ(v.getRegistryId(), "SHARED-ID");
-    v.setRegistryId("NEW-ID");
-    EXPECT_EQ(v.VirtualFruit::getRegistryId(), "NEW-ID");
-    EXPECT_EQ(v.VirtualOrnamental::getRegistryId(), "NEW-ID");
+    NurseryOrder order("Олена Коваленко", 10);
+    order.addPlant(std::make_unique<TreeSeedling>("T1", "Слива Ренклод", 2, 150, Money(100, 0), "Алича", true));
+    EXPECT_EQ(order.calculateTotalWithDiscount(), Money(90, 0));
 }

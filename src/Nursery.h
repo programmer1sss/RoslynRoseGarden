@@ -3,15 +3,17 @@
 #include <vector>
 #include <memory>
 #include <iostream>
+#include <functional>
 #include "PlantingMaterial.h"
 
 class Nursery {
 public:
     Nursery() = default;
 
-    // Заборона копіювання (оскільки зберігаються unique_ptr), дозвіл переміщення
-    Nursery(const Nursery&) = delete;
-    Nursery& operator=(const Nursery&) = delete;
+    // Глибоке копіювання через коваріантний clone()
+    Nursery(const Nursery& other);
+    Nursery& operator=(const Nursery& other);
+
     Nursery(Nursery&&) noexcept = default;
     Nursery& operator=(Nursery&&) noexcept = default;
 
@@ -23,8 +25,16 @@ public:
     const PlantingMaterial& at(std::size_t i) const { return *items_.at(i); }
     PlantingMaterial& at(std::size_t i)             { return *items_.at(i); }
 
+    // ── Три поліморфні операції без згадки конкретних класів ──
+
+    // 1. Виведення всіх елементів
+    void printAll(std::ostream& os) const;
+
+    // 2. Підсумовування числової характеристики (ціна одиниці)
     Money totalCatalogValue() const;
-    std::size_t countByCategory(const std::string& categoryName) const;
+
+    // 3. Фільтрація за довільним предикатом
+    Nursery filter(const std::function<bool(const PlantingMaterial&)>& predicate) const;
 
     void save(std::ostream& os) const;
     void load(std::istream& is);

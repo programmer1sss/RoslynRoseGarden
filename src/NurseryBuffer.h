@@ -8,6 +8,14 @@
 
 template <typename T>
 class NurseryBuffer {
+    // ── Обмеження на параметр типу T через static_assert ──
+    static_assert(std::is_object_v<T>,
+                  "NurseryBuffer<T>: T must be a valid object type (not void, reference, or function)");
+    static_assert(!std::is_const_v<T>,
+                  "NurseryBuffer<T>: T cannot be const-qualified");
+    static_assert(std::is_nothrow_destructible_v<T>,
+                  "NurseryBuffer<T>: T must be nothrow-destructible for exception safety");
+
 public:
     using value_type      = T;
     using size_type       = std::size_t;
@@ -44,6 +52,9 @@ private:
 
         try {
             for (; moved < size_; ++moved) {
+                // Розгалуження на етапі компіляції (if constexpr):
+                // переміщуємо, якщо move-конструктор noexcept або тип некопійований (як unique_ptr),
+                // інакше виконуємо безпечне копіювання для забезпечення strong exception guarantee.
                 if constexpr (std::is_nothrow_move_constructible_v<T> || !std::is_copy_constructible_v<T>) {
                     new (newData + moved) T(std::move(data_[moved]));
                 } else {
@@ -82,6 +93,8 @@ public:
 
     // ── 2. Конструктор копіювання ──
     NurseryBuffer(const NurseryBuffer& other) {
+        static_assert(std::is_copy_constructible_v<T>,
+                      "NurseryBuffer<T>: copy constructor requires T to be copy-constructible");
         if (other.size_ > 0) {
             pointer newData = allocateRaw(other.size_);
             size_type constructed = 0;
@@ -100,7 +113,7 @@ public:
         }
     }
 
-    // ── 3. Оператор копіювального присвоювання (ідеома copy-and-swap) ──
+    // ── 3. Оператор копіювального присвоювання (ідіома copy-and-swap) ──
     NurseryBuffer& operator=(const NurseryBuffer& other) {
         if (this != &other) {
             NurseryBuffer temp(other);
@@ -166,6 +179,8 @@ public:
     // ── Додавання та видалення елементів ──
     template <typename... Args>
     reference emplace_back(Args&&... args) {
+        static_assert(std::is_constructible_v<T, Args...>,
+                      "NurseryBuffer::emplace_back: T cannot be constructed from given arguments");
         if (size_ == capacity_) {
             size_type nextCap = (capacity_ == 0) ? 4 : capacity_ * 2;
             reallocate(nextCap);

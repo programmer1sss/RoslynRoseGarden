@@ -7,6 +7,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <type_traits>
 #include <utility>
 #include "Money.h"
 
@@ -24,7 +25,6 @@ struct ItemDescriber {
 
 // ============================================================================
 // ПОВНА СПЕЦІАЛІЗАЦІЯ для типу Money
-// Тип Money не має методу describe(), тому спеціалізація адаптує його вивід
 // ============================================================================
 template <>
 struct ItemDescriber<Money> {
@@ -37,7 +37,6 @@ struct ItemDescriber<Money> {
 
 // ============================================================================
 // ЧАСТКОВА СПЕЦІАЛІЗАЦІЯ для розумних вказівників std::unique_ptr<T>
-// Безпечно перевіряє на nullptr та делегує опис базовому типу T
 // ============================================================================
 template <typename T>
 struct ItemDescriber<std::unique_ptr<T>> {
@@ -49,7 +48,6 @@ struct ItemDescriber<std::unique_ptr<T>> {
     }
 };
 
-// Функція-обгортка, що автоматично обирає потрібну спеціалізацію ItemDescriber<T>
 template <typename T>
 std::string describeItem(const T& item) {
     return ItemDescriber<T>::describe(item);
@@ -58,8 +56,20 @@ std::string describeItem(const T& item) {
 // 1. Обчислення суми довільної числової/вартісної характеристики по діапазону
 template <typename InputIt, typename T, typename Projection>
 T sumBy(InputIt first, InputIt last, T init, Projection proj) {
+    static_assert(std::is_invocable_v<Projection, decltype(*first)>,
+                  "sumBy: Projection must be callable with dereferenced iterator");
+    using ProjectedType = std::decay_t<std::invoke_result_t<Projection, decltype(*first)>>;
+    static_assert(std::is_same_v<T, ProjectedType> || std::is_convertible_v<ProjectedType, T>,
+                  "sumBy: Projection result must match or be convertible to accumulator type T");
+
     for (; first != last; ++first) {
-        init = std::move(init) + proj(*first);
+        // Розгалуження на етапі компіляції: для вбудованих числових типів використовуємо +=,
+        // для користувацьких типів (наприклад, Money) — перевантажений оператор +
+        if constexpr (std::is_arithmetic_v<T>) {
+            init += static_cast<T>(proj(*first));
+        } else {
+            init = std::move(init) + proj(*first);
+        }
     }
     return init;
 }
@@ -67,6 +77,9 @@ T sumBy(InputIt first, InputIt last, T init, Projection proj) {
 // 2. Пошук елемента з максимальним ключем за довільною проєкцією
 template <typename ForwardIt, typename KeyExtractor>
 ForwardIt maxElementBy(ForwardIt first, ForwardIt last, KeyExtractor keyFn) {
+    static_assert(std::is_invocable_v<KeyExtractor, decltype(*first)>,
+                  "maxElementBy: KeyExtractor must be callable with dereferenced iterator");
+
     if (first == last) {
         return last;
     }
@@ -87,6 +100,9 @@ ForwardIt maxElementBy(ForwardIt first, ForwardIt last, KeyExtractor keyFn) {
 // 3. Підрахунок кількості елементів, що задовольняють довільний предикат
 template <typename InputIt, typename Predicate>
 std::size_t countMatching(InputIt first, InputIt last, Predicate pred) {
+    static_assert(std::is_invocable_r_v<bool, Predicate, decltype(*first)>,
+                  "countMatching: Predicate must accept *first and return a type convertible to bool");
+
     std::size_t count = 0;
     for (; first != last; ++first) {
         if (pred(*first)) {
@@ -135,6 +151,9 @@ void printRange(std::ostream& os,
 // 5. Обмеження значення в межах [minVal, maxVal]
 template <typename T>
 const T& clampValue(const T& value, const T& minVal, const T& maxVal) {
+    static_assert(!std::is_pointer_v<T>,
+                  "clampValue: comparing raw pointers for clamping is disallowed");
+
     if (maxVal < minVal) {
         throw std::invalid_argument("clampValue: maxVal cannot be less than minVal");
     }
@@ -151,6 +170,11 @@ const T& clampValue(const T& value, const T& minVal, const T& maxVal) {
 template <typename InputIt, typename Predicate, typename Mapper>
 auto findFirstMapped(InputIt first, InputIt last, Predicate pred, Mapper mapFn)
     -> std::optional<decltype(mapFn(*first))> {
+    static_assert(std::is_invocable_r_v<bool, Predicate, decltype(*first)>,
+                  "findFirstMapped: Predicate must return bool");
+    static_assert(std::is_invocable_v<Mapper, decltype(*first)>,
+                  "findFirstMapped: Mapper must be callable with *first");
+
     for (; first != last; ++first) {
         if (pred(*first)) {
             return mapFn(*first);

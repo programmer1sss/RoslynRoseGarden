@@ -11,9 +11,9 @@
 int main() {
 
     // ── (а) Абстрактний базовий клас PlantingMaterial і віртуальний деструктор ──
-    std::cout << "=== (а) Абстрактний інтерфейс PlantingMaterial ===\n";
-    // PlantingMaterial rawItem; // ПОМИЛКА КОМПІЛЯЦІЇ: cannot declare variable of abstract type
-    {
+    std::cout << "=== (а) Абстрактний клас PlantingMaterial ===\n";
+    
+    
         std::unique_ptr<PlantingMaterial> polyPtr = std::make_unique<TreeSeedling>(
             "CHERRY-01", "Вишня Чорнокорка", 2, 130, Money(150, 0), "Магалебка", false);
 
@@ -25,10 +25,8 @@ int main() {
                   << " (" << seasonToString(iface.recommendedSeasonCode()) << ")\n";
 
         // При виході з блоку спрацьовує віртуальний деструктор ~PlantingMaterial()
-    }
+    
     std::cout << "  Об'єкт коректно знищено через вказівник на абстрактну базу.\n\n";
-
-
 
 
 
@@ -39,8 +37,6 @@ int main() {
     // 1) Открытая корневая система (bareRoot = true), высота 145 см -> базовая цена 140 грн, сезон Осень.
     TreeSeedling bareApple("APPLE-M9", "Яблуня Голден Делішес", 2, 145, Money(140, 0), "М9", true);
 
-    std::string info = bareApple.describe();
-std::cout << info << '\n';
 
     // 2) Закрытая корневая система (bareRoot = false), высота 175 см (> 160 см) ->
     //    к цене 160 грн добавляется +25% за контейнер (200 грн) и +30 грн за высоту = 230 грн, сезон Весна.
@@ -54,7 +50,7 @@ std::cout << info << '\n';
     PottedPlant tropicalBougainvillea("BOUG-02", "Бугенвілія", 3.0, Money(185, 0), "травень–жовтень", false);
 
     std::cout << "  [Саджанець ВКС]  ціна = " << bareApple.unitPrice()
-              << " грн, сезон = " << seasonToString(bareApple.recommendedSeasonCode()) << '\n';
+              << " грн, сезон = " << seasonToString(bareApple.recommendedSeasonCode()) << '\n';        
     std::cout << "  [Саджанець ЗКС]  ціна = " << containerPear.unitPrice()
               << " грн (надбавка за ЗКС + висоту >160 см), сезон = "
               << seasonToString(containerPear.recommendedSeasonCode()) << '\n';

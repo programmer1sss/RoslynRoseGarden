@@ -2,14 +2,60 @@
 
 #include <cstddef>
 #include <iostream>
+#include <memory>
 #include <optional>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include <utility>
+#include "Money.h"
 
 namespace generic_algo {
 
+// ============================================================================
+// Базовий шаблон для отримання текстового опису об'єкта довільного типу T
+// ============================================================================
+template <typename T>
+struct ItemDescriber {
+    static std::string describe(const T& item) {
+        return item.describe();
+    }
+};
+
+// ============================================================================
+// ПОВНА СПЕЦІАЛІЗАЦІЯ для типу Money
+// Тип Money не має методу describe(), тому спеціалізація адаптує його вивід
+// ============================================================================
+template <>
+struct ItemDescriber<Money> {
+    static std::string describe(const Money& m) {
+        std::ostringstream oss;
+        oss << m << " грн";
+        return oss.str();
+    }
+};
+
+// ============================================================================
+// ЧАСТКОВА СПЕЦІАЛІЗАЦІЯ для розумних вказівників std::unique_ptr<T>
+// Безпечно перевіряє на nullptr та делегує опис базовому типу T
+// ============================================================================
+template <typename T>
+struct ItemDescriber<std::unique_ptr<T>> {
+    static std::string describe(const std::unique_ptr<T>& ptr) {
+        if (!ptr) {
+            return "<nullptr>";
+        }
+        return ItemDescriber<T>::describe(*ptr);
+    }
+};
+
+// Функція-обгортка, що автоматично обирає потрібну спеціалізацію ItemDescriber<T>
+template <typename T>
+std::string describeItem(const T& item) {
+    return ItemDescriber<T>::describe(item);
+}
+
 // 1. Обчислення суми довільної числової/вартісної характеристики по діапазону
-// Працює як зі значеннями, так і з розумними/звичайними вказівниками через проєкцію proj.
 template <typename InputIt, typename T, typename Projection>
 T sumBy(InputIt first, InputIt last, T init, Projection proj) {
     for (; first != last; ++first) {
@@ -19,7 +65,6 @@ T sumBy(InputIt first, InputIt last, T init, Projection proj) {
 }
 
 // 2. Пошук елемента з максимальним ключем за довільною проєкцією
-// Повертає ітератор на знайдений елемент (або last, якщо діапазон порожній).
 template <typename ForwardIt, typename KeyExtractor>
 ForwardIt maxElementBy(ForwardIt first, ForwardIt last, KeyExtractor keyFn) {
     if (first == last) {
@@ -51,7 +96,7 @@ std::size_t countMatching(InputIt first, InputIt last, Predicate pred) {
     return count;
 }
 
-// 4. Форматований вивід діапазону у потік із налаштовуваним перетворювачем та роздільником
+// 4. Форматований вивід діапазону у потік із користувацьким форматувальником
 template <typename InputIt, typename Formatter>
 void printRange(std::ostream& os,
                 InputIt first,
@@ -72,7 +117,22 @@ void printRange(std::ostream& os,
     }
 }
 
-// 5. Обмеження значення в межах [minVal, maxVal] (аналог std::clamp з перевіркою меж)
+// Перевантаження printRange без форматувальника — використовує спеціалізації ItemDescriber<T>
+template <typename InputIt>
+void printRange(std::ostream& os,
+                InputIt first,
+                InputIt last,
+                const char* separator = "\n",
+                const char* prefix = "  ") {
+    printRange(os, first, last,
+        [](const auto& elem) {
+            using ElemType = std::decay_t<decltype(elem)>;
+            return ItemDescriber<ElemType>::describe(elem);
+        },
+        separator, prefix);
+}
+
+// 5. Обмеження значення в межах [minVal, maxVal]
 template <typename T>
 const T& clampValue(const T& value, const T& minVal, const T& maxVal) {
     if (maxVal < minVal) {

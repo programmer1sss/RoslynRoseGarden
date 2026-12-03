@@ -17,11 +17,11 @@ void demonstrateNurseryBufferAndAlgorithms() {
     std::cout << "\n=== (е) Шаблон контейнера NurseryBuffer<T> та шаблонні алгоритми ===\n";
 
     // =========================================================================
-    // ТИП 1: std::unique_ptr<PlantingMaterial> (некопійований поліморфний тип)
+    // ТИП 1: std::unique_ptr<PlantingMaterial> (часткова спеціалізація ItemDescriber)
     // =========================================================================
     std::cout << "\n  --- Інстанціювання 1: std::unique_ptr<PlantingMaterial> ---\n";
     NurseryBuffer<std::unique_ptr<PlantingMaterial>> shelf;
-    shelf.reserve(4); // Перевірка розділення size та capacity
+    shelf.reserve(4);
     std::cout << "  Після reserve(4): size = " << shelf.size()
               << ", capacity = " << shelf.capacity() << '\n';
 
@@ -37,7 +37,6 @@ void demonstrateNurseryBufferAndAlgorithms() {
     std::cout << "  Після додавання 4 елементів: size = " << shelf.size()
               << ", capacity = " << shelf.capacity() << '\n';
 
-    // Додавання 5-го елемента викликає автоматичне розширення місткості (reallocate)
     shelf.push_back(std::make_unique<TreeSeedling>(
         "CHERRY-01", "Вишня Чорнокорка", 2, 130, Money(150, 0), "Магалебка", false));
     std::cout << "  Після додавання 5-го елемента: size = " << shelf.size()
@@ -48,9 +47,9 @@ void demonstrateNurseryBufferAndAlgorithms() {
     std::cout << "  Після pop_back() та shrink_to_fit(): size = " << shelf.size()
               << ", capacity = " << shelf.capacity() << "\n\n";
 
-    std::cout << "  [1] printRange (unique_ptr<PlantingMaterial>):\n";
-    printRange(std::cout, shelf.begin(), shelf.end(),
-        [](const auto& ptr) { return ptr->describe(); }, "\n", "    * ");
+    // Використовує часткову спеціалізацію ItemDescriber<std::unique_ptr<T>>
+    std::cout << "  [1] printRange (часткова спеціалізація ItemDescriber<unique_ptr<T>>):\n";
+    printRange(std::cout, shelf.begin(), shelf.end(), "\n", "    * ");
 
     Money total = sumBy(shelf.begin(), shelf.end(), Money(0, 0),
         [](const auto& ptr) { return ptr->unitPrice(); });
@@ -75,13 +74,13 @@ void demonstrateNurseryBufferAndAlgorithms() {
     auto foundDesc = findFirstMapped(
         shelf.begin(), shelf.end(),
         [](const auto& ptr) { return ptr->unitPrice() > Money(235, 0); },
-        [](const auto& ptr) { return ptr->describe(); }
+        [](const auto& ptr) { return describeItem(ptr); }
     );
     std::cout << "  [6] findFirstMapped (> 235 грн): "
               << (foundDesc ? *foundDesc : "не знайдено") << '\n';
 
     // =========================================================================
-    // ТИП 2: Money (грошовий тип-значення + перевірка Правила п'яти)
+    // ТИП 2: Money (повна спеціалізація ItemDescriber<Money>)
     // =========================================================================
     std::cout << "\n  --- Інстанціювання 2: Money ---\n";
     NurseryBuffer<Money> priceList;
@@ -97,13 +96,9 @@ void demonstrateNurseryBufferAndAlgorithms() {
               << ", size копії = " << copiedPrices.size()
               << ", std::accumulate = " << stlSum << " грн\n";
 
-    std::cout << "  [1] printRange (Money): ";
-    printRange(std::cout, movedPrices.begin(), movedPrices.end(),
-        [](const Money& m) {
-            std::ostringstream oss;
-            oss << m << " грн";
-            return oss.str();
-        }, ", ", "");
+    // Використовує повну спеціалізацію ItemDescriber<Money>
+    std::cout << "  [1] printRange (повна спеціалізація ItemDescriber<Money>): ";
+    printRange(std::cout, movedPrices.begin(), movedPrices.end(), ", ", "");
 
     Money moneySum = sumBy(movedPrices.begin(), movedPrices.end(), Money(0, 0),
         [](const Money& m) { return m; });
@@ -131,7 +126,7 @@ void demonstrateNurseryBufferAndAlgorithms() {
               << (foundPriceCents ? std::to_string(*foundPriceCents) : "не знайдено") << '\n';
 
     // =========================================================================
-    // ТИП 3: TreeSeedling (основний конкретний клас варіанта за значенням)
+    // ТИП 3: TreeSeedling (базовий шаблон ItemDescriber<T>)
     // =========================================================================
     std::cout << "\n  --- Інстанціювання 3: TreeSeedling (основний клас варіанта) ---\n";
     NurseryBuffer<TreeSeedling> seedlingLot;
@@ -139,9 +134,9 @@ void demonstrateNurseryBufferAndAlgorithms() {
     seedlingLot.emplace_back("PEAR-02", "Груша Ноябрська", 3, 180, Money(170, 0), "Айва А", false);
     seedlingLot.emplace_back("PLUM-03", "Слива Стенлей", 1, 115, Money(120, 0), "Алича", true);
 
-    std::cout << "  [1] printRange (TreeSeedling):\n";
-    printRange(std::cout, seedlingLot.begin(), seedlingLot.end(),
-        [](const TreeSeedling& s) { return s.describe(); }, "\n", "    * ");
+    // Використовує базовий шаблон ItemDescriber<TreeSeedling>
+    std::cout << "  [1] printRange (базовий шаблон ItemDescriber<TreeSeedling>):\n";
+    printRange(std::cout, seedlingLot.begin(), seedlingLot.end(), "\n", "    * ");
 
     Money lotTotal = sumBy(seedlingLot.begin(), seedlingLot.end(), Money(0, 0),
         [](const TreeSeedling& s) { return s.unitPrice(); });
@@ -177,32 +172,20 @@ int main() {
         std::unique_ptr<PlantingMaterial> polyPtr = std::make_unique<TreeSeedling>(
             "CHERRY-01", "Вишня Чорнокорка", 2, 130, Money(150, 0), "Магалебка", false);
 
-        // Робота виключно через const-інтерфейс абстрактного базового класу:
         const PlantingMaterial& iface = *polyPtr;
         std::cout << "  Текстовий опис (describe):        " << iface.describe() << '\n'
                   << "  Число 1 — ціна одиниці:           " << iface.unitPrice() << " грн\n"
                   << "  Число 2 — код сезону висадки:     " << iface.recommendedSeasonCode()
                   << " (" << seasonToString(iface.recommendedSeasonCode()) << ")\n";
-
-        // При виході з блоку спрацьовує віртуальний деструктор ~PlantingMaterial()
     }
     std::cout << "  Об'єкт коректно знищено через вказівник на абстрактну базу.\n\n";
 
     // ── (б) Дві конкретні реалізації з відчутно різною поведінкою ──
     std::cout << "=== (б) Порівняння поведінки TreeSeedling та PottedPlant ===\n";
 
-    // 1) Відкрита коренева система (bareRoot = true), висота 145 см -> базова ціна 140 грн, сезон Осінь.
     TreeSeedling bareApple("APPLE-M9", "Яблуня Голден Делішес", 2, 145, Money(140, 0), "М9", true);
-
-    // 2) Закрита коренева система (bareRoot = false), висота 175 см (> 160 см) ->
-    //    до ціни 160 грн додається +25% за контейнер (200 грн) та +30 грн за висоту = 230 грн, сезон Весна.
     TreeSeedling containerPear("PEAR-ZKS", "Груша Конференція", 3, 175, Money(160, 0), "Айва А", false);
-
-    // Створюємо дві горщикові рослини з різним об'ємом горщика та морозостійкістю:
-    // 1) Горщик 4 л (> 2 л -> надбавка 2 * 15 = 30 грн -> 240 грн), морозостійка -> сезон Весна.
     PottedPlant hardyHydrangea("HYDR-01", "Гортензія волотиста", 4.0, Money(210, 0), "липень–вересень", true);
-
-    // 2) Горщик 3 л (> 2 л -> надбавка 1 * 15 = 15 грн -> 200 грн), теплолюбна -> сезон Літо.
     PottedPlant tropicalBougainvillea("BOUG-02", "Бугенвілія", 3.0, Money(185, 0), "травень–жовтень", false);
 
     std::cout << "  [Саджанець ВКС]  ціна = " << bareApple.unitPrice()
@@ -235,7 +218,6 @@ int main() {
               << catalog.totalCatalogValue() << " грн\n";
 
     std::cout << "\n=== (г.3) Поліморфна фільтрація за предикатом (filter) ===\n";
-    // Фільтр 1: усі рослини, рекомендовані для весняної висадки (код 1)
     Nursery springPlants = catalog.filter([](const PlantingMaterial& item) {
         return item.recommendedSeasonCode() == static_cast<int>(PlantingSeason::Spring);
     });
@@ -243,7 +225,6 @@ int main() {
     springPlants.printAll(std::cout);
     std::cout << "  Сума весняної добірки: " << springPlants.totalCatalogValue() << " грн\n\n";
 
-    // Фільтр 2: рослини вартістю від 200 грн
     Nursery premiumPlants = catalog.filter([](const PlantingMaterial& item) {
         return item.unitPrice() >= Money(200, 0);
     });
@@ -252,12 +233,10 @@ int main() {
 
     // ── (д) Коваріантний метод clone() та глибоке копіювання колекції ──
     std::cout << "\n=== (д) Демонстрація коваріантного clone() ===\n";
-    // Прямий виклик clone() на конкретному типі повертає саме TreeSeedling* (коваріантність):
     std::unique_ptr<TreeSeedling> treeCopy(bareApple.clone());
     std::cout << "  Коваріантний клон дерева (підщепа '" << treeCopy->getRootstock() << "'):\n"
               << "    " << treeCopy->describe() << '\n';
 
-    // Поліморфне копіювання всієї колекції Nursery через clone()
     Nursery catalogBackup = catalog;
     std::cout << "  Глибока копія каталогу створена: " << catalogBackup.size() << " позицій.\n";
     std::cout << "  Адреса елемента [0] в оригіналі: " << &catalog.at(0) << '\n';

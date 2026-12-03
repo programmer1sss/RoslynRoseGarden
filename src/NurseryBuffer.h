@@ -9,7 +9,6 @@
 template <typename T>
 class NurseryBuffer {
 public:
-    // Типи ітераторів (сумісні з STL та range-based for)
     using value_type      = T;
     using size_type       = std::size_t;
     using difference_type = std::ptrdiff_t;
@@ -20,6 +19,51 @@ public:
     using iterator        = T*;
     using const_iterator  = const T*;
 
+private:
+    pointer data_       = nullptr;
+    size_type size_     = 0;
+    size_type capacity_ = 0;
+
+    static pointer allocateRaw(size_type count) {
+        return static_cast<pointer>(::operator new(count * sizeof(T)));
+    }
+
+    static void deallocateRaw(pointer ptr) noexcept {
+        ::operator delete(ptr);
+    }
+
+    static void destroyRange(pointer ptr, size_type count) noexcept {
+        for (size_type i = count; i > 0; --i) {
+            ptr[i - 1].~T();
+        }
+    }
+
+    void reallocate(size_type newCapacity) {
+        pointer newData = allocateRaw(newCapacity);
+        size_type moved = 0;
+
+        try {
+            for (; moved < size_; ++moved) {
+                if constexpr (std::is_nothrow_move_constructible_v<T> || !std::is_copy_constructible_v<T>) {
+                    new (newData + moved) T(std::move(data_[moved]));
+                } else {
+                    new (newData + moved) T(data_[moved]);
+                }
+            }
+        } catch (...) {
+            destroyRange(newData, moved);
+            deallocateRaw(newData);
+            throw;
+        }
+
+        destroyRange(data_, size_);
+        deallocateRaw(data_);
+
+        data_ = newData;
+        capacity_ = newCapacity;
+    }
+
+public:
     // ── Конструктори за замовчуванням та з початковою місткістю ──
     NurseryBuffer() noexcept = default;
 
@@ -36,10 +80,8 @@ public:
         deallocateRaw(data_);
     }
 
-    // ── 2. Конструктор копіювання (увімкнено лише якщо T підтримує копіювання) ──
-    NurseryBuffer(const NurseryBuffer& other)
-        requires std::is_copy_constructible_v<T>
-    {
+    // ── 2. Конструктор копіювання ──
+    NurseryBuffer(const NurseryBuffer& other) {
         if (other.size_ > 0) {
             pointer newData = allocateRaw(other.size_);
             size_type constructed = 0;
@@ -59,9 +101,7 @@ public:
     }
 
     // ── 3. Оператор копіювального присвоювання (ідеома copy-and-swap) ──
-    NurseryBuffer& operator=(const NurseryBuffer& other)
-        requires std::is_copy_constructible_v<T>
-    {
+    NurseryBuffer& operator=(const NurseryBuffer& other) {
         if (this != &other) {
             NurseryBuffer temp(other);
             swap(temp);
@@ -120,7 +160,7 @@ public:
 
     void clear() noexcept {
         destroyRange(data_, size_);
-        size_ = 0; // capacity_ зберігається для повторного використання пам'яті
+        size_ = 0;
     }
 
     // ── Додавання та видалення елементів ──
@@ -135,9 +175,7 @@ public:
         return data_[size_ - 1];
     }
 
-    void push_back(const T& value)
-        requires std::is_copy_constructible_v<T>
-    {
+    void push_back(const T& value) {
         emplace_back(value);
     }
 
@@ -178,52 +216,4 @@ public:
     const_iterator end() const noexcept    { return data_ + size_; }
     const_iterator cbegin() const noexcept { return data_; }
     const_iterator cend() const noexcept   { return data_ + size_; }
-
-private:
-    pointer data_       = nullptr;
-    size_type size_     = 0;
-    size_type capacity_ = 0;
-
-    static pointer allocateRaw(size_type count) {
-        return static_cast<pointer>(
-            ::operator new(count * sizeof(T), std::align_val_t{alignof(T)})
-        );
-    }
-
-    static void deallocateRaw(pointer ptr) noexcept {
-        if (ptr != nullptr) {
-            ::operator delete(ptr, std::align_val_t{alignof(T)});
-        }
-    }
-
-    static void destroyRange(pointer ptr, size_type count) noexcept {
-        for (size_type i = count; i > 0; --i) {
-            ptr[i - 1].~T();
-        }
-    }
-
-    void reallocate(size_type newCapacity) {
-        pointer newData = allocateRaw(newCapacity);
-        size_type moved = 0;
-
-        try {
-            for (; moved < size_; ++moved) {
-                if constexpr (std::is_nothrow_move_constructible_v<T> || !std::is_copy_constructible_v<T>) {
-                    new (newData + moved) T(std::move(data_[moved]));
-                } else {
-                    new (newData + moved) T(data_[moved]);
-                }
-            }
-        } catch (...) {
-            destroyRange(newData, moved);
-            deallocateRaw(newData);
-            throw;
-        }
-
-        destroyRange(data_, size_);
-        deallocateRaw(data_);
-
-        data_ = newData;
-        capacity_ = newCapacity;
-    }
 };

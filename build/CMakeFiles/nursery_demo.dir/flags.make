@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/c++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/artur/projects_С/lab7/RoslynRoseGarden/src
+CXX_INCLUDES = -I/Users/artur/projects_С/lab8/RoslynRoseGarden/src
 
 CXX_FLAGS = -std=c++17 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined -fno-omit-frame-pointer
 

@@ -1,9 +1,0 @@
-PlantingMaterialInterfaceTest.IsAbstractWithVirtualDestructor 1 0.0895586
-TreeSeedlingTest.CalculatesPriceAndSeasonCorrectly 1 0.0857183
-PottedPlantTest.CalculatesPriceAndSeasonCorrectly 1 0.0857408
-PolymorphismTest.CovariantCloneReturnsExactDerivedType 1 0.0848531
-NurseryCollectionTest.PolymorphicPrintAndTotalValue 1 0.0857673
-NurseryCollectionTest.PolymorphicFilterByPredicate 1 0.0878396
-NurseryCollectionTest.DeepCopyCreatesIndependentObjects 1 0.0980254
-SerializationAndOrderTest.RoundTripAndOrderDiscount 1 0.0847076
----

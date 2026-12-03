@@ -51,6 +51,10 @@ events:
         - "/sbin"
         - "/Library/Apple/usr/bin"
         - "/Users/artur/.vscode/extensions/vadimcn.vscode-lldb-1.12.3/bin"
+        - "/Library/Frameworks/Python.framework/Versions/3.11/bin"
+        - "/Users/artur/projects_java/kood/apache-maven-3.9.9/bin"
+        - "/opt/anaconda3/bin"
+        - "/Users/artur/Library/Application Support/Coursier/bin"
         - "/Users/artur/Library/Application Support/Coursier/bin"
   -
     kind: "message-v1"
@@ -110,6 +114,10 @@ events:
         - "/sbin"
         - "/Library/Apple/usr/bin"
         - "/Users/artur/.vscode/extensions/vadimcn.vscode-lldb-1.12.3/bin"
+        - "/Library/Frameworks/Python.framework/Versions/3.11/bin"
+        - "/Users/artur/projects_java/kood/apache-maven-3.9.9/bin"
+        - "/opt/anaconda3/bin"
+        - "/Users/artur/Library/Application Support/Coursier/bin"
         - "/Users/artur/Library/Application Support/Coursier/bin"
       CMAKE_INSTALL_PREFIX: "/usr/local"
 ...

@@ -1,6 +1,6 @@
 CMakeFiles/nursery_demo.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/usr/lib/clang/13.0.0/share/asan_blacklist.txt \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/main.cpp \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/main.cpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__config \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/pthread.h \
@@ -230,17 +230,20 @@ CMakeFiles/nursery_demo.dir/src/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__bsd_locale_defaults.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/bitset \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__bit_reference \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/fstream \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/filesystem \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/stack \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/deque \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__split_buffer \
-  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iomanip \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/TreeSeedling.h \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PlantingMaterial.h \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Money.h \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PottedPlant.h \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Nursery.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/sstream \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/numeric \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/cmath \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/math.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/math.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PlantingMaterial.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Money.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/TreeSeedling.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PottedPlant.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Nursery.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/vector \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/NurseryOrder.h \
-  /Users/artur/projects_С/lab7/RoslynRoseGarden/src/DiamondExperiment.h
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__split_buffer \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryOrder.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/DiamondExperiment.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryBuffer.h \
+  /Users/artur/projects_С/lab8/RoslynRoseGarden/src/GenericAlgorithms.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/optional

@@ -16,7 +16,10 @@ void demonstrateNurseryBufferAndAlgorithms() {
 
     std::cout << "\n=== (е) Шаблон контейнера NurseryBuffer<T> та шаблонні алгоритми ===\n";
 
-    // 1. Робота з поліморфними вказівниками std::unique_ptr<PlantingMaterial>
+    // =========================================================================
+    // ТИП 1: std::unique_ptr<PlantingMaterial> (некопійований поліморфний тип)
+    // =========================================================================
+    std::cout << "\n  --- Інстанціювання 1: std::unique_ptr<PlantingMaterial> ---\n";
     NurseryBuffer<std::unique_ptr<PlantingMaterial>> shelf;
     shelf.reserve(4); // Перевірка розділення size та capacity
     std::cout << "  Після reserve(4): size = " << shelf.size()
@@ -45,8 +48,7 @@ void demonstrateNurseryBufferAndAlgorithms() {
     std::cout << "  Після pop_back() та shrink_to_fit(): size = " << shelf.size()
               << ", capacity = " << shelf.capacity() << "\n\n";
 
-    // 2. Використання ітераторів та 6 універсальних шаблонних функцій:
-    std::cout << "  [1] printRange — вміст буфера через ітератори:\n";
+    std::cout << "  [1] printRange (unique_ptr<PlantingMaterial>):\n";
     printRange(std::cout, shelf.begin(), shelf.end(),
         [](const auto& ptr) { return ptr->describe(); }, "\n", "    * ");
 
@@ -76,9 +78,12 @@ void demonstrateNurseryBufferAndAlgorithms() {
         [](const auto& ptr) { return ptr->describe(); }
     );
     std::cout << "  [6] findFirstMapped (> 235 грн): "
-              << (foundDesc ? *foundDesc : "не знайдено") << "\n\n";
+              << (foundDesc ? *foundDesc : "не знайдено") << '\n';
 
-    // 3. Перевірка Правила п'яти (копіювання та переміщення) на копійованому типі Money
+    // =========================================================================
+    // ТИП 2: Money (грошовий тип-значення + перевірка Правила п'яти)
+    // =========================================================================
+    std::cout << "\n  --- Інстанціювання 2: Money ---\n";
     NurseryBuffer<Money> priceList;
     priceList.emplace_back(140, 0);
     priceList.emplace_back(230, 0);
@@ -88,9 +93,81 @@ void demonstrateNurseryBufferAndAlgorithms() {
     NurseryBuffer<Money> movedPrices  = std::move(priceList);  // Переміщувальний конструктор
 
     Money stlSum = std::accumulate(movedPrices.begin(), movedPrices.end(), Money(0, 0));
-    std::cout << "  Правило п'яти (Money): розмір оригіналу після move = " << priceList.size()
-              << ", розмір копії = " << copiedPrices.size()
-              << ", сума через std::accumulate = " << stlSum << " грн\n";
+    std::cout << "  Правило п'яти (Money): size оригіналу після move = " << priceList.size()
+              << ", size копії = " << copiedPrices.size()
+              << ", std::accumulate = " << stlSum << " грн\n";
+
+    std::cout << "  [1] printRange (Money): ";
+    printRange(std::cout, movedPrices.begin(), movedPrices.end(),
+        [](const Money& m) {
+            std::ostringstream oss;
+            oss << m << " грн";
+            return oss.str();
+        }, ", ", "");
+
+    Money moneySum = sumBy(movedPrices.begin(), movedPrices.end(), Money(0, 0),
+        [](const Money& m) { return m; });
+    std::cout << "  [2] sumBy (Money): " << moneySum << " грн\n";
+
+    auto maxPriceIt = maxElementBy(movedPrices.begin(), movedPrices.end(),
+        [](const Money& m) { return m; });
+    if (maxPriceIt != movedPrices.end()) {
+        std::cout << "  [3] maxElementBy (Money): " << *maxPriceIt << " грн\n";
+    }
+
+    std::size_t expensiveCount = countMatching(movedPrices.begin(), movedPrices.end(),
+        [](const Money& m) { return m >= Money(200, 0); });
+    std::cout << "  [4] countMatching (>= 200 грн): " << expensiveCount << " шт.\n";
+
+    Money clampedMoney = clampValue(Money(320, 0), Money(100, 0), Money(250, 0));
+    std::cout << "  [5] clampValue (Money): " << clampedMoney << " грн\n";
+
+    auto foundPriceCents = findFirstMapped(
+        movedPrices.begin(), movedPrices.end(),
+        [](const Money& m) { return m > Money(200, 0); },
+        [](const Money& m) { return m.totalCents(); }
+    );
+    std::cout << "  [6] findFirstMapped (> 200 грн, у копійках): "
+              << (foundPriceCents ? std::to_string(*foundPriceCents) : "не знайдено") << '\n';
+
+    // =========================================================================
+    // ТИП 3: TreeSeedling (основний конкретний клас варіанта за значенням)
+    // =========================================================================
+    std::cout << "\n  --- Інстанціювання 3: TreeSeedling (основний клас варіанта) ---\n";
+    NurseryBuffer<TreeSeedling> seedlingLot;
+    seedlingLot.emplace_back("APPLE-01", "Яблуня Ренет Симиренка", 2, 140, Money(135, 0), "М9", true);
+    seedlingLot.emplace_back("PEAR-02", "Груша Ноябрська", 3, 180, Money(170, 0), "Айва А", false);
+    seedlingLot.emplace_back("PLUM-03", "Слива Стенлей", 1, 115, Money(120, 0), "Алича", true);
+
+    std::cout << "  [1] printRange (TreeSeedling):\n";
+    printRange(std::cout, seedlingLot.begin(), seedlingLot.end(),
+        [](const TreeSeedling& s) { return s.describe(); }, "\n", "    * ");
+
+    Money lotTotal = sumBy(seedlingLot.begin(), seedlingLot.end(), Money(0, 0),
+        [](const TreeSeedling& s) { return s.unitPrice(); });
+    std::cout << "  [2] sumBy (TreeSeedling): " << lotTotal << " грн\n";
+
+    auto tallestIt = maxElementBy(seedlingLot.begin(), seedlingLot.end(),
+        [](const TreeSeedling& s) { return s.getHeightCm(); });
+    if (tallestIt != seedlingLot.end()) {
+        std::cout << "  [3] maxElementBy (найвищий саджанець): "
+                  << tallestIt->getSpeciesName() << " (" << tallestIt->getHeightCm() << " см)\n";
+    }
+
+    std::size_t bareRootCount = countMatching(seedlingLot.begin(), seedlingLot.end(),
+        [](const TreeSeedling& s) { return s.isBareRoot(); });
+    std::cout << "  [4] countMatching (ВКС): " << bareRootCount << " шт.\n";
+
+    int clampedHeight = clampValue(seedlingLot[1].getHeightCm(), 120, 160);
+    std::cout << "  [5] clampValue (висота саджанця в межах [120, 160]): " << clampedHeight << " см\n";
+
+    auto foundApple = findFirstMapped(
+        seedlingLot.begin(), seedlingLot.end(),
+        [](const TreeSeedling& s) { return s.getRootstock() == "М9"; },
+        [](const TreeSeedling& s) { return s.getSpeciesName(); }
+    );
+    std::cout << "  [6] findFirstMapped (підщепа М9): "
+              << (foundApple ? *foundApple : "не знайдено") << '\n';
 }
 
 int main() {
@@ -182,10 +259,9 @@ int main() {
 
     // Поліморфне копіювання всієї колекції Nursery через clone()
     Nursery catalogBackup = catalog;
-    std::cout << "  Глибока копія каталогу створена: " << catalogBackup.size() << " позицій.\n"
-              << "  Адреса елемента [0] в оригіналі: " << &catalog.at(0) << '\n'
-              << "  Адреса елемента [0] у копії:     " << &catalogBackup.at(0)
-              << " (незалежні об'єкти)\n\n";
+    std::cout << "  Глибока копія каталогу створена: " << catalogBackup.size() << " позицій.\n";
+    std::cout << "  Адреса елемента [0] в оригіналі: " << &catalog.at(0) << '\n';
+    std::cout << "  Адреса елемента [0] у копії:     " << &catalogBackup.at(0) << " (незалежні об'єкти)\n\n";
 
     // ── Додатково: серіалізація та композиція (NurseryOrder) ──
     std::cout << "=== Додатково: Композиція NurseryOrder та серіалізація ===\n";

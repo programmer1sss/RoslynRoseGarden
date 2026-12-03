@@ -53,10 +53,10 @@ RM = /usr/local/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /Users/artur/projects_С/lab7/RoslynRoseGarden
+CMAKE_SOURCE_DIR = /Users/artur/projects_С/lab8/RoslynRoseGarden
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+CMAKE_BINARY_DIR = /Users/artur/projects_С/lab8/RoslynRoseGarden/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/nursery_demo.dir/depend.make
@@ -73,116 +73,116 @@ CMakeFiles/nursery_demo.dir/codegen:
 .PHONY : CMakeFiles/nursery_demo.dir/codegen
 
 CMakeFiles/nursery_demo.dir/src/main.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/main.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/main.cpp
+CMakeFiles/nursery_demo.dir/src/main.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/main.cpp
 CMakeFiles/nursery_demo.dir/src/main.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nursery_demo.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/main.cpp.o -MF CMakeFiles/nursery_demo.dir/src/main.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/main.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/nursery_demo.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/main.cpp.o -MF CMakeFiles/nursery_demo.dir/src/main.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/main.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/main.cpp
 
 CMakeFiles/nursery_demo.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/main.cpp > CMakeFiles/nursery_demo.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/main.cpp > CMakeFiles/nursery_demo.dir/src/main.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/main.cpp -o CMakeFiles/nursery_demo.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/main.cpp -o CMakeFiles/nursery_demo.dir/src/main.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/Money.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/Money.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Money.cpp
+CMakeFiles/nursery_demo.dir/src/Money.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Money.cpp
 CMakeFiles/nursery_demo.dir/src/Money.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nursery_demo.dir/src/Money.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/Money.cpp.o -MF CMakeFiles/nursery_demo.dir/src/Money.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/Money.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Money.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/nursery_demo.dir/src/Money.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/Money.cpp.o -MF CMakeFiles/nursery_demo.dir/src/Money.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/Money.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Money.cpp
 
 CMakeFiles/nursery_demo.dir/src/Money.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/Money.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Money.cpp > CMakeFiles/nursery_demo.dir/src/Money.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Money.cpp > CMakeFiles/nursery_demo.dir/src/Money.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/Money.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/Money.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Money.cpp -o CMakeFiles/nursery_demo.dir/src/Money.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Money.cpp -o CMakeFiles/nursery_demo.dir/src/Money.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PlantingMaterial.cpp
+CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PlantingMaterial.cpp
 CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o -MF CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PlantingMaterial.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o -MF CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PlantingMaterial.cpp
 
 CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PlantingMaterial.cpp > CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PlantingMaterial.cpp > CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PlantingMaterial.cpp -o CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PlantingMaterial.cpp -o CMakeFiles/nursery_demo.dir/src/PlantingMaterial.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/TreeSeedling.cpp
+CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/TreeSeedling.cpp
 CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o -MF CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/TreeSeedling.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o -MF CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/TreeSeedling.cpp
 
 CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/TreeSeedling.cpp > CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/TreeSeedling.cpp > CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/TreeSeedling.cpp -o CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/TreeSeedling.cpp -o CMakeFiles/nursery_demo.dir/src/TreeSeedling.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PottedPlant.cpp
+CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PottedPlant.cpp
 CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o -MF CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PottedPlant.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o -MF CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PottedPlant.cpp
 
 CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PottedPlant.cpp > CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PottedPlant.cpp > CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/PottedPlant.cpp -o CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/PottedPlant.cpp -o CMakeFiles/nursery_demo.dir/src/PottedPlant.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Nursery.cpp
+CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Nursery.cpp
 CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o -MF CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Nursery.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o -MF CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/Nursery.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Nursery.cpp
 
 CMakeFiles/nursery_demo.dir/src/Nursery.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/Nursery.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Nursery.cpp > CMakeFiles/nursery_demo.dir/src/Nursery.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Nursery.cpp > CMakeFiles/nursery_demo.dir/src/Nursery.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/Nursery.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/Nursery.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/Nursery.cpp -o CMakeFiles/nursery_demo.dir/src/Nursery.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/Nursery.cpp -o CMakeFiles/nursery_demo.dir/src/Nursery.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/NurseryOrder.cpp
+CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryOrder.cpp
 CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o -MF CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/NurseryOrder.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o -MF CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryOrder.cpp
 
 CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/NurseryOrder.cpp > CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryOrder.cpp > CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/NurseryOrder.cpp -o CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/NurseryOrder.cpp -o CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.s
 
 CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o: CMakeFiles/nursery_demo.dir/flags.make
-CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o: /Users/artur/projects_С/lab7/RoslynRoseGarden/src/DiamondExperiment.cpp
+CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o: /Users/artur/projects_С/lab8/RoslynRoseGarden/src/DiamondExperiment.cpp
 CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o: CMakeFiles/nursery_demo.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o -MF CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o -c /Users/artur/projects_С/lab7/RoslynRoseGarden/src/DiamondExperiment.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o -MF CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o.d -o CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o -c /Users/artur/projects_С/lab8/RoslynRoseGarden/src/DiamondExperiment.cpp
 
 CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab7/RoslynRoseGarden/src/DiamondExperiment.cpp > CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/artur/projects_С/lab8/RoslynRoseGarden/src/DiamondExperiment.cpp > CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.i
 
 CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab7/RoslynRoseGarden/src/DiamondExperiment.cpp -o CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/artur/projects_С/lab8/RoslynRoseGarden/src/DiamondExperiment.cpp -o CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.s
 
 # Object files for target nursery_demo
 nursery_demo_OBJECTS = \
@@ -208,7 +208,7 @@ nursery_demo: CMakeFiles/nursery_demo.dir/src/NurseryOrder.cpp.o
 nursery_demo: CMakeFiles/nursery_demo.dir/src/DiamondExperiment.cpp.o
 nursery_demo: CMakeFiles/nursery_demo.dir/build.make
 nursery_demo: CMakeFiles/nursery_demo.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable nursery_demo"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable nursery_demo"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/nursery_demo.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -220,6 +220,6 @@ CMakeFiles/nursery_demo.dir/clean:
 .PHONY : CMakeFiles/nursery_demo.dir/clean
 
 CMakeFiles/nursery_demo.dir/depend:
-	cd /Users/artur/projects_С/lab7/RoslynRoseGarden/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/artur/projects_С/lab7/RoslynRoseGarden /Users/artur/projects_С/lab7/RoslynRoseGarden /Users/artur/projects_С/lab7/RoslynRoseGarden/build /Users/artur/projects_С/lab7/RoslynRoseGarden/build /Users/artur/projects_С/lab7/RoslynRoseGarden/build/CMakeFiles/nursery_demo.dir/DependInfo.cmake "--color=$(COLOR)" nursery_demo
+	cd /Users/artur/projects_С/lab8/RoslynRoseGarden/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /Users/artur/projects_С/lab8/RoslynRoseGarden /Users/artur/projects_С/lab8/RoslynRoseGarden /Users/artur/projects_С/lab8/RoslynRoseGarden/build /Users/artur/projects_С/lab8/RoslynRoseGarden/build /Users/artur/projects_С/lab8/RoslynRoseGarden/build/CMakeFiles/nursery_demo.dir/DependInfo.cmake "--color=$(COLOR)" nursery_demo
 .PHONY : CMakeFiles/nursery_demo.dir/depend
 

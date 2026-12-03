@@ -1,8 +1,8 @@
 # CMake generated Testfile for 
-# Source directory: /Users/artur/projects_С/lab7/RoslynRoseGarden
-# Build directory: /Users/artur/projects_С/lab7/RoslynRoseGarden/build
+# Source directory: /Users/artur/projects_С/lab8/RoslynRoseGarden
+# Build directory: /Users/artur/projects_С/lab8/RoslynRoseGarden/build
 # 
 # This file includes the relevant testing commands required for 
 # testing this directory and lists subdirectories to be tested as well.
-include("/Users/artur/projects_С/lab7/RoslynRoseGarden/build/test_nursery_e3b0c442_include.cmake")
+include("/Users/artur/projects_С/lab8/RoslynRoseGarden/build/test_nursery_e3b0c442_include.cmake")
 subdirs("_deps/googletest-build")
